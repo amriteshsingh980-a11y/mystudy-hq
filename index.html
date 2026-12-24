@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf2ff"><meta name="description" content="MyStudy HQ - CBSE study tracker">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>MyStudy HQ</title>
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">YOUR PERSONAL STUDY SPACE</div><h1>MyStudy <span>HQ</span></h1></div><button class="icon-btn" id="installBtn" hidden>＋ Install</button></header>
+<main>
+<section class="welcome card"><div><p class="eyebrow">LET'S MAKE TODAY COUNT</p><h2 id="greeting">Ready to study?</h2><p class="muted">Small steps, consistent progress.</p></div><div class="ring" id="progressRing"><strong id="overallPct">0%</strong><small>SYLLABUS</small></div></section>
+<nav class="tabs" aria-label="Main navigation">
+<button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="chapters">Chapters</button><button class="tab" data-tab="planner">Planner</button><button class="tab" data-tab="progress">Progress</button><button class="tab" data-tab="mentor">Mentor</button>
+</nav>
+<section id="home" class="page active">
+<div class="stats"><article class="stat card"><span>Study time today</span><b id="todayTime">0m</b></article><article class="stat card"><span>Tasks completed</span><b id="taskCount">0</b></article><article class="stat card"><span>Study streak</span><b id="streak">0 days</b></article></div>
+<div class="section-head"><h2>Today's plan</h2><button class="text-btn" data-goto="planner">View all</button></div><div id="todayTasks" class="stack"></div>
+<div class="section-head"><h2>Quick study timer</h2></div>
+<div class="card timer-card"><div class="timer-display" id="timerDisplay">25:00</div><div class="timer-controls"><button class="primary" id="timerStart">Start</button><button class="secondary" id="timerReset">Reset</button></div><div class="timer-options"><label>Minutes <input id="timerMinutes" type="number" min="1" max="180" value="25"></label><label>Subject <select id="timerSubject"></select></label></div></div>
+</section>
+<section id="chapters" class="page">
+<div class="section-head"><h2>Chapter tracker</h2><button class="primary small" id="addChapterBtn">＋ Add</button></div><div id="subjectFilters" class="chips"></div><div id="chapterList" class="stack"></div>
+</section>
+<section id="planner" class="page">
+<div class="section-head"><h2>Study planner</h2><button class="primary small" id="addTaskBtn">＋ Add task</button></div><div class="card form-card"><h3>Plan a study session</h3><form id="taskForm"><label>Task title<input required id="taskTitle" placeholder="e.g. Revise Real Numbers"></label><div class="form-row"><label>Subject<select id="taskSubject"></select></label><label>Duration (min)<input id="taskDuration" type="number" min="5" value="45"></label></div><button class="primary full">Save task</button></form></div><div class="section-head"><h2>Upcoming tasks</h2></div><div id="allTasks" class="stack"></div>
+</section>
+<section id="progress" class="page">
+<div class="section-head"><h2>Your progress</h2></div><div class="stats"><article class="stat card"><span>Chapters done</span><b id="doneChapters">0</b></article><article class="stat card"><span>Tests recorded</span><b id="testCount">0</b></article></div>
+<div class="card form-card"><h3>Record a test</h3><form id="testForm"><label>Test name<input id="testName" required placeholder="Science chapter test"></label><div class="form-row"><label>Subject<select id="testSubject"></select></label><label>Marks<input id="testMarks" type="number" min="0" required></label></div><label>Maximum marks<input id="testMax" type="number" min="1" value="80" required></label><button class="primary full">Save test</button></form></div><div id="subjectProgress" class="stack"></div><div class="section-head"><h2>Recent tests</h2></div><div id="testList" class="stack"></div>
+<div class="card form-card"><h3>Mistake notebook</h3><form id="mistakeForm"><label>Question / mistake<input id="mistakeText" required placeholder="What did I get wrong?"></label><label>Subject<select id="mistakeSubject"></select></label><label>Correct concept<textarea id="mistakeFix" rows="2" placeholder="Write the correct idea"></textarea></label><button class="primary full">Save mistake</button></form></div><div id="mistakeList" class="stack"></div>
+</section>
+<section id="mentor" class="page">
+<div class="section-head"><h2>AI Study Mentor</h2></div><div class="mentor-hero card"><div class="mentor-icon">✦</div><h2>Your study analysis</h2><p class="muted">Recommendations based on the progress you record in this app.</p><button class="primary full" id="analyseBtn">Analyse my progress</button></div><div id="mentorResults" class="stack"><div class="empty card">Add chapters, study tasks and test scores, then tap Analyse.</div></div><p class="tiny muted">Note: This first version uses your saved app data and study rules. It is not connected to a live AI service yet.</p>
+</section>
+</main>
+<footer>MyStudy HQ <span>•</span> Your progress, your pace</footer>
+<dialog id="chapterDialog"><form method="dialog" id="chapterForm" class="dialog-form"><div class="section-head"><h2>Add chapter</h2><button class="icon-btn" value="cancel">✕</button></div><label>Subject<select id="chapterSubject"></select></label><label>Chapter name<input id="chapterName" required placeholder="Chapter name"></label><label>Status<select id="chapterStatus"><option>Not Started</option><option>Learning</option><option>Completed</option></select></label><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="saveChapter" value="default">Save chapter</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
